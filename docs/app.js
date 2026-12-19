@@ -2,42 +2,42 @@ const pets = [
   {
     id:'00768659c1c90409f81dcdecbd270513', name:'Milo', species:'Dog', age:1, days:96,
     medical:'Needs a booster vaccination and follow-up skin check', goal:650,
-    appeal:100, photo:'assets/pets/00768659c1c90409f81dcdecbd270513.jpg',
+    appeal:48, photo:'assets/pets/00768659c1c90409f81dcdecbd270513.jpg',
     story:'A young, social dog who has waited through three adoption events.',
     traits:['young','social','long-stay']
   },
   {
     id:'0254f54b148543442373d5aad45b2d1a', name:'Luna', species:'Dog', age:4, days:74,
     medical:'Requires dental scaling and monthly joint supplements', goal:1200,
-    appeal:100, photo:'assets/pets/0254f54b148543442373d5aad45b2d1a.jpg',
+    appeal:61, photo:'assets/pets/0254f54b148543442373d5aad45b2d1a.jpg',
     story:'A gentle adult dog whose calm temperament suits first-time adopters.',
     traits:['gentle','adult','medical-care']
   },
   {
     id:'ebaaa8e384b3d2f0a56c7ff7675c154c', name:'Shadow', species:'Cat', age:7, days:142,
     medical:'Needs bloodwork before a dental procedure', goal:900,
-    appeal:50, photo:'assets/pets/ebaaa8e384b3d2f0a56c7ff7675c154c.jpg',
+    appeal:37, photo:'assets/pets/ebaaa8e384b3d2f0a56c7ff7675c154c.jpg',
     story:'A quiet senior cat who is often overlooked despite being litter trained.',
     traits:['senior','overlooked','quiet']
   },
   {
     id:'1266dfa9bad7ab3c2cbee98fa1ac51f6', name:'Biscuit', species:'Dog', age:6, days:118,
     medical:'Needs physiotherapy after an old leg injury', goal:1500,
-    appeal:50, photo:'assets/pets/1266dfa9bad7ab3c2cbee98fa1ac51f6.jpg',
+    appeal:43, photo:'assets/pets/1266dfa9bad7ab3c2cbee98fa1ac51f6.jpg',
     story:'A resilient dog recovering well and ready for a low-impact home routine.',
     traits:['resilient','recovery','long-stay']
   },
   {
     id:'3ed899a8334a8e5c74f4a554f3ce6f08', name:'Tiger', species:'Cat', age:0.6, days:39,
     medical:'Needs sterilization and a full vaccination course', goal:550,
-    appeal:1, photo:'assets/pets/3ed899a8334a8e5c74f4a554f3ce6f08.jpg',
+    appeal:22, photo:'assets/pets/3ed899a8334a8e5c74f4a554f3ce6f08.jpg',
     story:'A curious kitten whose care cost is modest but time-sensitive.',
     traits:['kitten','curious','preventive-care']
   },
   {
     id:'53b536999aecd800cfda720f3ca363cb', name:'Amber', species:'Cat', age:3, days:88,
     medical:'Needs treatment for recurrent ear inflammation', goal:700,
-    appeal:1, photo:'assets/pets/53b536999aecd800cfda720f3ca363cb.jpg',
+    appeal:30, photo:'assets/pets/53b536999aecd800cfda720f3ca363cb.jpg',
     story:'An affectionate cat who responds well to handling and routine care.',
     traits:['affectionate','adult','treatment']
   }
