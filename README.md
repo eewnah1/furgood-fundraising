@@ -4,7 +4,7 @@ Low-cost ML-assisted fundraising workflow for animal welfare organizations, buil
 
 ## What is here
 
-- `demo/` — static working demo of the campaign queue, generated staff-review draft, simulated sponsor-matched donation checkout, ledger, cost estimate, and data-boundary architecture.
+- `docs/` — static working demo of the campaign queue, generated staff-review draft, simulated sponsor-matched donation checkout, ledger, cost estimate, and data-boundary architecture.
 - Photos in `demo/assets/pets/` are historical samples from the CC0 PetFinder Pawpularity mirror. Names and care notes are illustrative and are not represented as current PetFinder.my inventory.
 
 ## Compliance boundary
@@ -14,7 +14,7 @@ The demo performs no scraping, crawling, or automated requests to live PetFinder
 ## Local preview
 
 ```bash
-python -m http.server 8080 --directory demo
+python -m http.server 8080 --directory docs
 ```
 
 Then open `http://localhost:8080`.
