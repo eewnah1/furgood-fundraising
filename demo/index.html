@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FurGood Fundraising Copilot</title>
+  <meta name="description" content="Low-cost ML-assisted fundraising workflow for animal welfare organizations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="brand"><span class="paw">●</span> FurGood</div>
+      <div class="navlinks"><a href="#dashboard">Dashboard</a><a href="#donate">Donation flow</a><a href="#cost">Cost</a></div>
+    </nav>
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">Animal welfare fundraising copilot</p>
+        <h1>Turn shelter inventory into timely, transparent fundraising campaigns.</h1>
+        <p class="lede">FurGood ranks which animals need help now, drafts campaign copy from structured evidence, and simulates sponsor-matched donation checkout without touching live PetFinder.my systems.</p>
+        <div class="hero-actions"><a class="button primary" href="#dashboard">Open working demo</a><a class="button ghost" href="#method">How it works</a></div>
+      </div>
+      <div class="impact-card" aria-label="Impact summary">
+        <div class="metric"><strong id="heroRaised">RM 0</strong><span>simulated raised</span></div>
+        <div class="metric"><strong>6</strong><span>sample profiles</span></div>
+        <div class="metric"><strong>&lt; RM 7</strong><span>estimated infra / 1k MAU</span></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="notice"><strong>Demo boundary:</strong> donations, sponsor matching, inventory and webhooks are simulated. No real payment is processed and no live PetFinder.my endpoint is called. Photos come from the CC0 Pawpularity mirror; names and care notes are illustrative.</section>
+
+    <section id="method" class="section two-col">
+      <div>
+        <p class="eyebrow">Method</p>
+        <h2>Small models first, humans in control.</h2>
+        <p>The system combines a computer-vision appeal model trained on historical Pawpularity labels with shelter-supplied urgency fields. It does not decide eligibility or veterinary care. Staff review every generated campaign before publication.</p>
+      </div>
+      <div class="pipeline">
+        <div><b>1</b><span>Photo + inventory intake</span></div>
+        <div><b>2</b><span>Appeal score + urgency score</span></div>
+        <div><b>3</b><span>Staff-approved campaign draft</span></div>
+        <div><b>4</b><span>Donation and sponsor-match tracking</span></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">Working dashboard</p><h2>Campaign priority queue</h2><p>Adjust assumptions to see transparent scoring. ML appeal scores for sample photos are precomputed by the reproducible notebook; urgency and donor-fit calculations run live in this page.</p></div>
+        <button id="exportCsv" class="button secondary">Export campaign CSV</button>
+      </div>
+      <div class="controls card">
+        <label>Default monthly audience <input id="audience" type="range" min="100" max="5000" step="100" value="1200"><output id="audienceOut">1,200</output></label>
+        <label>Sponsor match available <input id="sponsorMatch" type="checkbox" checked></label>
+        <label>Urgency weight <input id="urgencyWeight" type="range" min="0" max="80" value="40"><output id="weightOut">40%</output></label>
+      </div>
+      <div id="petGrid" class="pet-grid"></div>
+    </section>
+
+    <section class="section two-col" id="builder">
+      <div class="card campaign-card">
+        <p class="eyebrow">Generated draft</p>
+        <h2 id="draftTitle">Select a pet</h2>
+        <p id="draftCopy" class="draft-copy">Choose an animal card to generate a staff-review draft.</p>
+        <div class="ab"><span>A/B headline test</span><b id="headlineA"></b><b id="headlineB"></b></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Operational guardrails</p>
+        <ul class="checklist">
+          <li>Staff approve medical claims and publication copy.</li>
+          <li>Scores are ranking aids, not animal welfare judgments.</li>
+          <li>Historical photos are never represented as current inventory.</li>
+          <li>Payment providers receive only required transaction data.</li>
+          <li>No scraping or automated calls to live PetFinder.my endpoints.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="donate" class="section donation-section">
+      <div><p class="eyebrow">Donor experience</p><h2>Simulated checkout</h2><p>This flow demonstrates low-friction donations, sponsor matching and transparent use of funds. It deliberately uses mock transaction IDs.</p></div>
+      <div class="donation-layout">
+        <div class="card donation-card">
+          <div class="donor-pet"><img id="donorImage" alt="Selected animal"><div><b id="donorName">Select a pet</b><span id="donorNeed">Campaign details appear here</span></div></div>
+          <div class="amounts" role="group" aria-label="Donation amounts">
+            <button data-amount="25">RM 25</button><button data-amount="50" class="selected">RM 50</button><button data-amount="100">RM 100</button><button data-amount="250">RM 250</button>
+          </div>
+          <label class="inline"><input id="monthly" type="checkbox"> Make it monthly</label>
+          <label class="inline"><input id="coverFees" type="checkbox" checked> Cover simulated processing fee</label>
+          <button id="donateButton" class="button primary wide">Simulate secure donation</button>
+          <p class="fineprint">Production integration would use a PCI-DSS payment processor such as Stripe, Billplz, or iPay88. Card data never touches this application.</p>
+        </div>
+        <div class="card receipt-card">
+          <p class="eyebrow">Campaign ledger</p>
+          <div class="progress"><span id="progressBar"></span></div>
+          <div class="ledger"><span>Donor gifts</span><b id="ledgerDonations">RM 0</b></div>
+          <div class="ledger"><span>Sponsor match</span><b id="ledgerMatch">RM 0</b></div>
+          <div class="ledger total"><span>Total impact</span><b id="ledgerTotal">RM 0</b></div>
+          <div id="receipt" class="receipt">No simulated gift yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cost" class="section two-col">
+      <div>
+        <p class="eyebrow">Cost estimate</p><h2>Designed for small shelters.</h2><p>The reference deployment favors static hosting, serverless functions, batch inference and template-first copy. Payment processing fees are passed through separately because they scale with donations rather than users.</p>
+      </div>
+      <div class="card cost-table-wrap">
+        <table class="cost-table">
+          <thead><tr><th>Component</th><th>Reference design</th><th>Est. monthly / 1k MAU</th></tr></thead>
+          <tbody>
+            <tr><td>Hosting + CDN</td><td>Static site on free/low-cost tier</td><td>RM 0–2</td></tr>
+            <tr><td>Database</td><td>Serverless Postgres free tier / small instance</td><td>RM 0–4</td></tr>
+            <tr><td>ML inference</td><td>Batch CPU scoring on intake</td><td>RM 1–3</td></tr>
+            <tr><td>Functions + queues</td><td>Serverless webhook handlers</td><td>RM 0–2</td></tr>
+            <tr><td>Copy generation</td><td>Templates by default, optional reviewed LLM pass</td><td>RM 0–5</td></tr>
+            <tr><td><b>Total infrastructure</b></td><td>excludes payment fees and staff time</td><td><b>RM 1–16</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section architecture">
+      <p class="eyebrow">Architecture</p><h2>Data boundaries</h2>
+      <div class="arch-grid">
+        <div class="arch-box"><b>Shelter staff</b><span>curated animal inventory</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Intake API</b><span>validation, consent, audit log</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Batch ML scorer</b><span>photo appeal + urgency ranking</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Campaign workspace</b><span>human review and publishing</span></div>
+      </div>
+      <div class="arch-grid lower">
+        <div class="arch-box"><b>Donor checkout</b><span>PCI-compliant hosted provider</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Webhook ledger</b><span>receipts, sponsor match, reconciliation</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Impact dashboard</b><span>funds, outcomes, campaign learning</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built as a transparent proof of concept for animal welfare fundraising. Photos: PetFinder Pawpularity CC0 mirror. Demo payments are simulated.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
